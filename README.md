@@ -610,6 +610,8 @@ The hooks validate/build/test the application, provision into the existing group
 the tested ChatApi image, configure managed-identity authentication, and deploy
 Web through azd. A post-deployment smoke test checks anonymous ChatApi rejection
 and an actual catalog-grounded Foundry response. Errors stop deployment.
+The registry login explicitly uses the provisioned resource group, regardless of
+the Azure CLI's default resource group.
 Re-running `azd up` produces fresh local build artifacts. Use `azd up` for the
 initial deployment so the build and registration hook runs before provisioning.
 App Service deployments default to the lower-cost Basic B1 plan, including the
