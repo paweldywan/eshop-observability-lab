@@ -37,7 +37,7 @@ These are observations from the supplied sample only. `InvalidEvidence = 0` mean
 1. In Log Analytics, set the placeholders in [chat-outcomes.kql](../observability/chat-outcomes.kql), [evidence-health.kql](../observability/evidence-health.kql), [requests.kql](../observability/requests.kql), and [trace.kql](../observability/trace.kql) to the intended environment, source commit, and service roles. Confirm the time range and role attribution before interpreting results.
 2. Use chat outcomes and correlated trace/dependency records to determine whether an answer completed. Check that the outcome is `completed`, evidence has `ItemCount == 1`, and the environment, source commit, and release ID match the investigated deployment.
 3. Use request counts, 5xx percentage, and P95 as HTTP/service indicators only; do not use them as a substitute for answer outcomes.
-4. [evidence-health.kql](../observability/evidence-health.kql) labels absent operations, a missing or older-than-five-minutes latest record, invalid evidence, or no completed answers as `unknown`. A zero-row/no-data result is not evidence of health. Missing, delayed, stale, sampled, incorrectly attributed, or invalid telemetry can all prevent a conclusion.
+4. [evidence-health.kql](../observability/evidence-health.kql) labels absent operations, a missing or older-than-five-minutes latest record, or invalid evidence as `unknown`. Otherwise, failed outcomes produce `failures observed`; no completed answers produces `unknown` only when there are also no failed outcomes. A zero-row/no-data result is not evidence of health. Missing, delayed, stale, sampled, incorrectly attributed, or invalid telemetry can all prevent a conclusion.
 
 ## Recovery and rollback
 
