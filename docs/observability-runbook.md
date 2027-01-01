@@ -53,6 +53,8 @@ pwsh .\scripts\Deploy-AppServiceRelease.ps1 `
 
 Run this only with `AZURE_RESOURCE_GROUP` and `CHAT_API_CLIENT_ID` set for the intended lab, a `SOURCE_VERSION` matching the artifact manifest, and an existing `foundation.json` in the metadata root. The artifact root must contain the validated `ChatApi.zip` and the release test script. If those prerequisites or a known-good artifact are unavailable, stop and escalate rather than guessing values or deploying an unverified build.
 
+`SOURCE_VERSION` validates the artifact; it does not update ChatApi's telemetry attribution. After restoring the Chat package and before collecting recovery evidence, set the target Chat App Service's `Observability__SourceVersion` app setting to the restored manifest's source version and confirm the restarted app uses it. Preserve Web's actual deployed source version; do not replace the shared foundation's observability version with the older Chat commit. For the checks below, run the queries separately for each role using that role's actual deployed commit as `SourceVersion`, and require both `source.commit` and `release.id` to match that commit.
+
 After redeploying:
 
 1. Confirm the release script's health, anonymous-access, and deployment checks succeed.
