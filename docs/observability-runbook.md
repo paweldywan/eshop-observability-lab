@@ -41,7 +41,7 @@ These are observations from the supplied sample only. `InvalidEvidence = 0` mean
 
 ## Recovery and rollback
 
-Before recovery, preserve the current deployment details and identify the previously validated artifact and its matching `manifest.json` source version. The following redeploys the previous ChatApi artifact using the existing release script; it does not roll back infrastructure, Foundry, or the Web package:
+Before recovery, preserve the current deployment details and identify the previously validated artifact and its matching `manifest.json` source version. Confirm that ChatApi is hosted in App Service: the following redeploys the previous ChatApi artifact without rolling back infrastructure, Foundry, or the Web package. It does not apply to the course's Container Apps deployment (`infra/chat-container.bicep`), which uses a container image rather than `ChatApi.zip`; for that deployment, stop and escalate unless a validated container-image rollback procedure is available.
 
 ```powershell
 $env:SOURCE_VERSION = "<previous-known-good-source-commit>"
