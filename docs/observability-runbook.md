@@ -59,7 +59,7 @@ After redeploying:
 
 1. Confirm the release script's health, anonymous-access, and deployment checks succeed.
 2. Run a fresh end-to-end catalog question and verify a complete, catalog-grounded answer. Correlate its operation and dependency evidence; require `chat.outcome = completed`, `ItemCount == 1`, and matching environment/source/release identifiers.
-3. Rerun the outcome and request queries for both roles. Confirm new, correctly attributed evidence is present, the outcome state is not `unknown`, and failed outcomes and HTTP 5xx rates are no longer increasing. Continue to treat HTTP success alone as insufficient.
+3. Rerun the outcome, evidence-health, and request queries separately for both roles using their actual deployed source versions. Replace each query's rolling time filter with an explicit UTC interval beginning after Chat's telemetry-setting restart and ending at the verification time; preserve earlier records separately as incident evidence. Confirm new, correctly attributed evidence is present, the outcome state is not `unknown`, and failed outcomes and HTTP 5xx rates are no longer increasing. Continue to treat HTTP success alone as insufficient.
 4. If checks fail or telemetry remains unknown, stop repeated retries and escalate with the operation ID, time range, and relevant failure/Foundry response evidence. Alert resolution alone is not proof of healthy chat.
 
 ## Alert ownership
