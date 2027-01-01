@@ -120,7 +120,7 @@ if ($Phase -eq 'PublishImage') {
     if ($actualId -ne $manifest.imageId) { throw 'Loaded image does not match the tested CI image.' }
     $registry = $foundation.registryLoginServer.value
     $target = "$registry/$($manifest.imageTag)"
-    Invoke-RegistryCommand 'az' @('acr', 'login', '--name', $foundation.registryName.value)
+    Invoke-RegistryCommand 'az' @('acr', 'login', '--name', $foundation.registryName.value, '--resource-group', $resourceGroup)
     docker tag $manifest.imageTag $target
     Invoke-RegistryCommand 'docker' @('push', $target)
     $digests = (docker image inspect $target --format '{{json .RepoDigests}}' | Out-String) | ConvertFrom-Json
